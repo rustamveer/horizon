@@ -7,21 +7,23 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
- {
+{
   "current": {
-    "logo_height": 36,
-    "logo_height_mobile": 28,
-    "type_body_font": "inter_n4",
-    "type_subheading_font": "inter_n5",
-    "type_heading_font": "inter_n7",
-    "type_accent_font": "inter_n7",
+    "logo": "shopify://shop_images/mr_olu_logo.svg",
+    "logo_height": 70,
+    "logo_height_mobile": 40,
+    "favicon": "shopify://shop_images/mr_olu_logo.svg",
+    "type_body_font": "system_ui_n4",
+    "type_subheading_font": "system_ui_n4",
+    "type_heading_font": "system_ui_n4",
+    "type_accent_font": "system_ui_n4",
     "type_size_paragraph": "14",
     "type_line_height_paragraph": "body-loose",
     "type_font_h1": "heading",
     "type_size_h1": "56",
-    "type_line_height_h1": "display-tight",
-    "type_letter_spacing_h1": "heading-normal",
-    "type_case_h1": "none",
+    "type_line_height_h1": "display-loose",
+    "type_letter_spacing_h1": "heading-loose",
+    "type_case_h1": "uppercase",
     "type_font_h2": "heading",
     "type_size_h2": "48",
     "type_line_height_h2": "display-tight",
@@ -41,9 +43,9 @@
     "type_font_h6": "subheading",
     "type_size_h6": "12",
     "type_line_height_h6": "display-loose",
-    "page_width": "narrow",
-    "page_transition_enabled": false,
-    "transition_to_main_product": false,
+    "page_width": "wide",
+    "page_transition_enabled": true,
+    "transition_to_main_product": true,
     "card_hover_effect": "none",
     "badge_position": "top-right",
     "badge_corner_radius": 100,
@@ -54,9 +56,10 @@
     "button_border_radius_primary": 14,
     "secondary_button_border_width": 1,
     "button_border_radius_secondary": 14,
-    "button_font_weight_secondary": "default",
     "cart_type": "drawer",
+    "product_title_case": "default",
     "cart_price_font": "subheading",
+    "auto_open_cart_drawer": true,
     "show_cart_note": false,
     "show_add_discount_code": true,
     "drawer_drop_shadow": true,
@@ -65,9 +68,10 @@
     "inputs_border_radius": 4,
     "popover_border_radius": 14,
     "popover_border": "none",
-    "currency_code_enabled_product_pages": false,
+    "currency_code_enabled_product_pages": true,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
+    "mobile_quick_add": true,
     "product_corner_radius": 0,
     "card_corner_radius": 4,
     "show_variant_image": false,
@@ -77,6 +81,7 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
+    "button_font_weight_secondary": "default",
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
@@ -120,9 +125,9 @@
       },
       "scheme-2": {
         "settings": {
-          "background": "#f5f5f5",
+          "background": "#097c4f",
           "foreground_heading": "#000000",
-          "foreground": "#000000cf",
+          "foreground": "#ffffff",
           "primary": "#000000cf",
           "primary_hover": "#ffffff",
           "border": "#dfdfdf",
@@ -237,7 +242,7 @@
       },
       "scheme-5": {
         "settings": {
-          "background": "#333333",
+          "background": "#000000",
           "foreground_heading": "#ffffff",
           "foreground": "#ffffff",
           "primary": "#ffffff",
@@ -632,5 +637,14 @@
         }
       }
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".hero-wrapper .spacing-style h1 {background: linear-gradient(to right, #000, #097c4f) !important;}",
+      ".hero-wrapper .spacing-style h3 {background: linear-gradient(to right, #097c4f, #000) !important;}",
+      ".hero-wrapper a.size-style.button.button--AQnJ2bzhKOW53VkNlQ__button_H9gpTf {border: 4px solid #097c4f; transition: 0.3s ease-in; font-weight: 500;}",
+      ".hero-wrapper a.size-style.button.button--AQnJ2bzhKOW53VkNlQ__button_H9gpTf:hover {border: 4px solid #fff; background: linear-gradient(to left, #097c4f, #000);}",
+      ".product-media,.product-media img {background: #f8f8f8; background-color: #f8f8f8 !important;}"
+    ]
   }
 }

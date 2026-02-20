@@ -374,7 +374,7 @@
     arrows_position: icons_position,
     controls: controls
   %}
-
+{% comment %}
   {% if block_settings.media_presentation == 'grid' %}
     <ul
       class="media-gallery__grid list-unstyled"
@@ -417,6 +417,56 @@
       {% endfor %}
     </ul>
   {% endif %}
+{% endcomment %}
+
+{% if block_settings.media_presentation == 'grid' %}
+  <div class="custom-media-gallery">
+    
+    {% assign first_media = sorted_media.first %}
+    <!-- Main Product Image -->
+    <div class="main-product-media">
+      {%- render 'product-media', 
+        media: first_media, 
+        sizes: sizes, 
+        is_main_product_media: true 
+      -%}
+    </div>
+
+    <!-- Thumbnail Gallery -->
+    <ul class="thumbnail-gallery list-unstyled" data-testid="media-gallery-grid">
+      {% for media in sorted_media %}
+<li 
+  class="thumbnail-item {{ product_media_container_class }} product-media-container--{{ media.media_type }}"
+  onclick="swapMainImage('{{ media.preview_image | img_url: '800x' }}', this)"
+>
+  {%- render 'product-media', media: media, sizes: sizes, is_main_product_media: false -%}
+</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+<script>
+  function swapMainImage(newSrc, el) {
+    // Find the main product image — use the first visible image in .main-product-media
+    const mainImg = document.querySelector('.main-product-media img, .main-product-media picture img');
+
+    if (mainImg && newSrc) {
+      mainImg.src = newSrc;
+      mainImg.setAttribute('srcset', newSrc); // for responsive images
+    }
+
+    // Remove active class from all thumbnails
+    document.querySelectorAll('.thumbnail-item').forEach(t => t.classList.remove('active'));
+
+    // Add active to clicked element (or parent if needed)
+    if (el) {
+      const parentThumb = el.closest('.thumbnail-item');
+      if (parentThumb) parentThumb.classList.add('active');
+    }
+  }
+</script>
+
+{% endif %}
 
   {%- if block_settings.zoom -%}
     <zoom-dialog
@@ -562,6 +612,81 @@
 </media-gallery>
 
 {% stylesheet %}
+.thumbnail-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.thumbnail-item {
+  width: 80px !important;
+  max-width: 80px !important;
+  flex: 0 0 auto;
+  cursor: pointer;
+  opacity: 0.6;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.thumbnail-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.thumbnail-item:hover {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.thumbnail-item.active {
+  opacity: 1;
+  outline: 2px solid #000;
+}
+
+.custom-media-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-product-media {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+
+.thumbnail-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.thumbnail-item {
+  width: 90px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.thumbnail-item:hover {
+  opacity: 1;
+}
+
+.thumbnail-item img {
+  border-radius: 8px;
+  object-fit: cover;
+}
+.thumbnail-item.active {
+  opacity: 1;
+  outline: 2px solid #000;
+}
+
   .dialog-zoomed-gallery {
     cursor: zoom-out;
   }

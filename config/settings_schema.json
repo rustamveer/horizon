@@ -1,11 +1,11 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Horizon",
-    "theme_version": "3.1.0",
-    "theme_author": "Shopify",
-    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
-    "theme_support_url": "https://support.shopify.com/"
+    "theme_name": "Mister Olu by Rustamveer",
+    "theme_version": "1.0.0",
+    "theme_author": "Rustamveer",
+    "theme_documentation_url": "https://websitedevelopertoronto.com/project/mister-olu",
+    "theme_support_url": "https://support.lampp.io/"
   },
   {
     "name": "t:names.logo_and_favicon",
